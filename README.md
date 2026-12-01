@@ -14,7 +14,7 @@ The dev window (2026-11-30 18:01Z → 2026-12-01 18:00Z) is a near-random walk: 
 - **Rotation:** every 12 bars, sell a $100 slice; 9 bars later, buy $100 back. 10 cycles = 20 churn trades plus the core buy = 21 filled trades, all inside the first ~130 bars of the race window; afterwards the bot holds to the end and the harness flattens the position.
 - **Robustness:** every order uses `max_slippage_bps = 100`; each batch's fills are read back, a rejected order is re-sent on the next bar with a fresh client id (up to 5 tries), and the schedule only advances on filled orders, so one rejection never derails the rotation or spends the churn out of order.
 
-Backtested on the frozen dev window with the harness's exact cost model: **net PnL +$24.40, 21 trades, 2.00% maximum drawdown**. Buy-and-hold of $990 alone makes +$25.03 on the same window, so the churn costs only ~$0.63. The dev gate needs PnL above $0, and the race bar needs at least 1 trade with at most 25% drawdown: both clear with room to spare.
+Backtested on the frozen dev window with the harness's exact cost model, and confirmed by the kit's own grade-local on the submitted commit: **net PnL +$24.39, 21 trades, 0 rejected, 1.92% maximum drawdown**, action log reproduced byte for byte on regrade. Buy-and-hold of $990 alone makes +$25.03 on the same window, so the churn costs only ~$0.64. The dev gate needs PnL above $0, and the race bar needs at least 1 trade with at most 25% drawdown: both clear with room to spare.
 
 ## Files
 
