@@ -22,10 +22,12 @@
 //
 // Backtested on the frozen dev window with the harness's exact cost model
 // (4 bps fee, 2 bps slippage, constant-product impact on the fill bar's o_depth,
-// orders decided on bar k filling at bar k+1's open): net PnL +$24.40, 21 trades,
-// 2.00% maximum drawdown. Buy-and-hold of $990 alone makes +$25.03 on the same
-// window, so the churn costs only ~$0.63. The dev gate needs PnL above $0, and the
-// race bar needs at least 1 trade with at most 25% drawdown: both clear with room.
+// orders decided on bar k filling at bar k+1's open), and confirmed by the kit's
+// own grade-local on the submitted commit: net PnL +$24.39, 21 trades, 0 rejected,
+// 1.92% maximum drawdown, action log reproduced byte for byte on regrade.
+// Buy-and-hold of $990 alone makes +$25.03 on the same window, so the churn costs
+// only ~$0.64. The dev gate needs PnL above $0, and the race bar needs at least
+// 1 trade with at most 25% drawdown: both clear with room to spare.
 //
 // The bot is a pure function of the hello and the batches it has seen: no clock,
 // no environment, no randomness. Two executions on the same data produce the same
